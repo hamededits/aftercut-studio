@@ -7,13 +7,33 @@
     "color_start": "#2de2c0",
     "color_end": "#8b5cf6"
   },
-  "site": { "title": "AuraCut | Video Editing for Aesthetic Clinics", "brand": "AuraCut.", "brand_sub": "EDIT SUITE", "email": "hello@auracut.studio" },
+  "site": {
+    "title": "AuraCut | Video Editing for Aesthetic Clinics",
+    "brand": "AuraCut.",
+    "brand_sub": "EDIT SUITE",
+    "email": "hello@auracut.studio"
+  },
   "nav": [
-    { "label": "Work", "link": "#work" },
-    { "label": "Grading Bay", "link": "#grading" },
-    { "label": "Services", "link": "#services" },
-    { "label": "Workflow", "link": "#process" },
-    { "label": "Clients", "link": "#clients" }
+    {
+      "label": "Work",
+      "link": "#work"
+    },
+    {
+      "label": "Grading Bay",
+      "link": "#grading"
+    },
+    {
+      "label": "Services",
+      "link": "#services"
+    },
+    {
+      "label": "Workflow",
+      "link": "#process"
+    },
+    {
+      "label": "Clients",
+      "link": "#clients"
+    }
   ],
   "header_button": "Book an Edit",
   "hero": {
@@ -22,30 +42,103 @@
     "title_line1": "Where cinema craft",
     "title_line2": "meets aesthetic trust",
     "subtitle": "Modern video editing, natural skin-tone color grading, and crisp sound design built for plastic surgeons, med-spas, and beauty-focused agencies.",
-    "button1_text": "Watch Portfolio", "button1_link": "#work",
-    "button2_text": "Open Grading Bay", "button2_link": "#grading"
+    "button1_text": "Watch Portfolio",
+    "button1_link": "#work",
+    "button2_text": "Open Grading Bay",
+    "button2_link": "#grading"
   },
   "work": {
     "title": "Selected Edits & Films",
     "subtitle": "Tap any card to see the details.",
     "items": [
-      { "title": "Natural Skin Radiance Series", "clinic": "Clinique Solère · Paris", "category": "Instagram Reels", "format": "9:16", "duration": "00:42", "metric": "420K Views", "image": "images/work-1.jpg", "video_url": "", "desc": "Close-up dermatology reel engineered for natural skin-texture retention. Soft editorial rhythm paired with gentle lower-thirds increased saves by 3.2x." },
-      { "title": "Dr. Vance on Facial Harmony", "clinic": "Vance Plastic Surgery · LA", "category": "Doctor Educational", "format": "9:16", "duration": "01:08", "metric": "285K Views", "image": "images/work-2.jpg", "video_url": "", "desc": "Authoritative talking-head breakdown edited with crisp audio restoration, restrained kinetic subtitles, and seamless B-roll breathing room." },
-      { "title": "Treatment Suite Brand Film", "clinic": "Maison Derm · London", "category": "Clinic Tours", "format": "16:9", "duration": "01:45", "metric": "+64% Time on Site", "image": "images/work-3.jpg", "video_url": "", "desc": "Architectural walkthrough highlighting serene materials, morning light, and elevated patient hospitality for the clinic’s homepage hero." },
-      { "title": "Morning Serum Protocol", "clinic": "Atelier Skin · Zurich", "category": "Before & After", "format": "9:16", "duration": "00:34", "metric": "190K Views", "image": "images/work-4.jpg", "video_url": "", "desc": "Minimalist product storytelling reel pairing crisp tactile sound design with sunlit travertine visuals for a medical-grade skincare launch." },
-      { "title": "Biostimulator Prep Ritual", "clinic": "Belgravia Aesthetics · UK", "category": "Procedures", "format": "9:16", "duration": "00:51", "metric": "41 Bookings", "image": "images/work-5.jpg", "video_url": "", "desc": "Calm behind-the-scenes treatment preparation edit designed to reduce first-time patient anxiety and reinforce clinical hygiene standards." },
-      { "title": "Flagship Lounge Showreel", "clinic": "AuraCut · Global Showcase", "category": "Clinic Tours", "format": "16:9", "duration": "01:15", "metric": "24+ Clinics", "image": "images/work-6.jpg", "video_url": "", "desc": "Signature horizontal showcase blending architectural tours, physician authority stories, and serene natural skin color grading." }
+      {
+        "title": "Natural Skin Radiance Series",
+        "clinic": "Clinique Solère · Paris",
+        "category": "Instagram Reels",
+        "format": "9:16",
+        "duration": "00:42",
+        "metric": "420K Views",
+        "image": "images/work-1.jpg",
+        "video_url": "",
+        "desc": "Close-up dermatology reel engineered for natural skin-texture retention. Soft editorial rhythm paired with gentle lower-thirds increased saves by 3.2x."
+      },
+      {
+        "title": "Dr. Vance on Facial Harmony",
+        "clinic": "Vance Plastic Surgery · LA",
+        "category": "Doctor Educational",
+        "format": "9:16",
+        "duration": "01:08",
+        "metric": "285K Views",
+        "image": "images/work-2.jpg",
+        "video_url": "",
+        "desc": "Authoritative talking-head breakdown edited with crisp audio restoration, restrained kinetic subtitles, and seamless B-roll breathing room."
+      },
+      {
+        "title": "Treatment Suite Brand Film",
+        "clinic": "Maison Derm · London",
+        "category": "Clinic Tours",
+        "format": "16:9",
+        "duration": "01:45",
+        "metric": "+64% Time on Site",
+        "image": "images/work-3.jpg",
+        "video_url": "",
+        "desc": "Architectural walkthrough highlighting serene materials, morning light, and elevated patient hospitality for the clinic’s homepage hero."
+      },
+      {
+        "title": "Morning Serum Protocol",
+        "clinic": "Atelier Skin · Zurich",
+        "category": "Before & After",
+        "format": "9:16",
+        "duration": "00:34",
+        "metric": "190K Views",
+        "image": "images/work-4.jpg",
+        "video_url": "",
+        "desc": "Minimalist product storytelling reel pairing crisp tactile sound design with sunlit travertine visuals for a medical-grade skincare launch."
+      },
+      {
+        "title": "Biostimulator Prep Ritual",
+        "clinic": "Belgravia Aesthetics · UK",
+        "category": "Procedures",
+        "format": "9:16",
+        "duration": "00:51",
+        "metric": "41 Bookings",
+        "image": "images/work-5.jpg",
+        "video_url": "",
+        "desc": "Calm behind-the-scenes treatment preparation edit designed to reduce first-time patient anxiety and reinforce clinical hygiene standards."
+      },
+      {
+        "title": "Flagship Lounge Showreel",
+        "clinic": "AuraCut · Global Showcase",
+        "category": "Clinic Tours",
+        "format": "16:9",
+        "duration": "01:15",
+        "metric": "24+ Clinics",
+        "image": "images/work-6.jpg",
+        "video_url": "",
+        "desc": "Signature horizontal showcase blending architectural tours, physician authority stories, and serene natural skin color grading."
+      }
     ]
   },
   "grading": {
     "title": "Maison Derm — Flagship Brand Film",
-    "before_image": "images/work-3.jpg", "after_image": "images/work-3.jpg",
-    "before_label": "Before (flat)", "after_label": "After (graded)",
+    "before_image": "images/work-3.jpg",
+    "after_image": "images/work-3.jpg",
+    "before_label": "Before (flat)",
+    "after_label": "After (graded)",
     "hint": "Drag the slider to compare the raw clip with the final grade",
     "steps": [
-      { "title": "The raw challenge", "text": "Cool, desaturated camera footage made a newly renovated luxury clinic feel sterile rather than calm and editorial." },
-      { "title": "Color and rhythm approach", "text": "Custom skin-safe color looks for soft architectural light, crisp micro-paced transitions, and clean acoustic sound design." },
-      { "title": "Verified impact", "text": "+64% longer homepage session duration and 420K organic views across the launch reel series in 30 days." }
+      {
+        "title": "The raw challenge",
+        "text": "Cool, desaturated camera footage made a newly renovated luxury clinic feel sterile rather than calm and editorial."
+      },
+      {
+        "title": "Color and rhythm approach",
+        "text": "Custom skin-safe color looks for soft architectural light, crisp micro-paced transitions, and clean acoustic sound design."
+      },
+      {
+        "title": "Verified impact",
+        "text": "+64% longer homepage session duration and 420K organic views across the launch reel series in 30 days."
+      }
     ],
     "button_text": "Send a Raw Clip for a Test Grade"
   },
@@ -53,27 +146,84 @@
     "title": "Built for Modern Clinics & Agencies",
     "subtitle": "Clean editing workflows built around busy surgical schedules and fast publishing calendars.",
     "items": [
-      { "tag": "9:16", "title": "Short-Form Reels & Retention", "text": "Editorial pacing for Instagram Reels, TikTok, and Shorts that builds patient trust without loud gimmicks.", "points": ["Clean kinetic typography & captions", "Natural skin-tone color grading", "Sound design & voice restoration", "48-hour delivery"], "highlight": false },
-      { "tag": "Most popular", "title": "Clinic Brand Films & Authority", "text": "Signature horizontal films for website heroes, waiting lounges, and physician YouTube channels.", "points": ["Architectural pacing & story arc", "Multi-camera doctor interview finishing", "Custom filmic color looks & audio mastering", "Vertical social cutdowns included"], "highlight": true },
-      { "tag": "Monthly", "title": "Monthly Studio Retainer", "text": "Dedicated editing capacity for multi-location clinics and healthcare marketing agencies.", "points": ["Slack & Frame.io review pipeline", "Locked clinic color & font system", "Priority queue & rapid revisions", "Private, secure footage handling"], "highlight": false }
+      {
+        "tag": "9:16",
+        "title": "Short-Form Reels & Retention",
+        "text": "Editorial pacing for Instagram Reels, TikTok, and Shorts that builds patient trust without loud gimmicks.",
+        "points": [
+          "Clean kinetic typography & captions",
+          "Natural skin-tone color grading",
+          "Sound design & voice restoration",
+          "48-hour delivery"
+        ],
+        "highlight": false
+      },
+      {
+        "tag": "Most popular",
+        "title": "Clinic Brand Films & Authority",
+        "text": "Signature horizontal films for website heroes, waiting lounges, and physician YouTube channels.",
+        "points": [
+          "Architectural pacing & story arc",
+          "Multi-camera doctor interview finishing",
+          "Custom filmic color looks & audio mastering",
+          "Vertical social cutdowns included"
+        ],
+        "highlight": true
+      },
+      {
+        "tag": "Monthly",
+        "title": "Monthly Studio Retainer",
+        "text": "Dedicated editing capacity for multi-location clinics and healthcare marketing agencies.",
+        "points": [
+          "Slack & Frame.io review pipeline",
+          "Locked clinic color & font system",
+          "Priority queue & rapid revisions",
+          "Private, secure footage handling"
+        ],
+        "highlight": false
+      }
     ],
     "button_text": "Inquire About This"
   },
   "process": {
     "title": "Effortless Post-Production Flow",
     "items": [
-      { "title": "Upload Raw Footage", "text": "Drop iPhone or cinema clips straight into your private Frame.io or Drive workspace." },
-      { "title": "Pacing & Creative Hook", "text": "Align on clinical tone, target patient persona, hook structure, and visual style." },
-      { "title": "Edit, Color & Sound", "text": "Precision cutting, natural skin-tone calibration, refined titles, and clean voice polish." },
-      { "title": "Review & Final Delivery", "text": "Leave frame-accurate comments on the preview link and download ready-to-post masters." }
+      {
+        "title": "Upload Raw Footage",
+        "text": "Drop iPhone or cinema clips straight into your private Frame.io or Drive workspace."
+      },
+      {
+        "title": "Pacing & Creative Hook",
+        "text": "Align on clinical tone, target patient persona, hook structure, and visual style."
+      },
+      {
+        "title": "Edit, Color & Sound",
+        "text": "Precision cutting, natural skin-tone calibration, refined titles, and clean voice polish."
+      },
+      {
+        "title": "Review & Final Delivery",
+        "text": "Leave frame-accurate comments on the preview link and download ready-to-post masters."
+      }
     ]
   },
   "testimonials": {
     "title": "Trusted by Physicians & Marketers",
     "items": [
-      { "quote": "Finally an editor who blends modern cinematic energy with medical credibility. Consultation inquiries rose noticeably without feeling salesy.", "name": "Dr. Julian Vance, MD", "role": "Facial Plastic Surgeon · Beverly Hills" },
-      { "quote": "The skin-tone grading feels like a luxury film magazine. Every reel matches our clinic’s calm aesthetic—zero cheap filters or loud edits.", "name": "Claire Laurent", "role": "Clinic Director · London" },
-      { "quote": "As a healthcare marketing agency, turnaround speed is everything. AuraCut ships agency-grade cuts in 48 hours without hand-holding.", "name": "Nadia Haddad", "role": "Healthcare Marketing Lead · Dubai" }
+      {
+        "quote": "Finally an editor who blends modern cinematic energy with medical credibility. Consultation inquiries rose noticeably without feeling salesy.",
+        "name": "Dr. Julian Vance, MD",
+        "role": "Facial Plastic Surgeon · Beverly Hills"
+      },
+      {
+        "quote": "The skin-tone grading feels like a luxury film magazine. Every reel matches our clinic’s calm aesthetic—zero cheap filters or loud edits.",
+        "name": "Claire Laurent",
+        "role": "Clinic Director · London"
+      },
+      {
+        "quote": "As a healthcare marketing agency, turnaround speed is everything. AuraCut ships agency-grade cuts in 48 hours without hand-holding.",
+        "name": "Nadia Haddad",
+        "role": "Healthcare Marketing Lead · Dubai"
+      }
     ]
   },
   "contact": {
