@@ -1,0 +1,142 @@
+# Pages CMS panel settings. Open https://pagescms.org, sign in with GitHub, pick this repo.
+media:
+  input: images
+  output: /images
+content:
+  - name: site
+    label: Website (all texts, images, colors)
+    type: file
+    path: content.json
+    format: json
+    fields:
+      - name: theme
+        label: Colors
+        type: object
+        fields:
+          - { name: background, label: Page background, type: string, description: "Color code like #070b12" }
+          - { name: card, label: Card background, type: string }
+          - { name: text, label: Text color, type: string }
+          - { name: muted, label: Soft text color, type: string }
+          - { name: color_start, label: Gradient start (green), type: string }
+          - { name: color_end, label: Gradient end (purple), type: string }
+      - name: site
+        label: General
+        type: object
+        fields:
+          - { name: title, label: Browser tab title, type: string }
+          - { name: brand, label: Brand name, type: string }
+          - { name: brand_sub, label: Small text under brand, type: string }
+          - { name: email, label: Contact email, type: string }
+      - name: nav
+        label: Top menu
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Text, type: string }
+          - { name: link, label: "Link (like #work)", type: string }
+      - { name: header_button, label: Top button text, type: string }
+      - name: hero
+        label: Top of the page (big image)
+        type: object
+        fields:
+          - { name: image, label: Full-screen image, type: image }
+          - { name: badge, label: Small badge text, type: string }
+          - { name: title_line1, label: Title line 1 (white), type: string }
+          - { name: title_line2, label: Title line 2 (gradient), type: string }
+          - { name: subtitle, label: Description, type: text }
+          - { name: button1_text, label: Button 1 text, type: string }
+          - { name: button1_link, label: "Button 1 link", type: string }
+          - { name: button2_text, label: Button 2 text, type: string }
+          - { name: button2_link, label: Button 2 link, type: string }
+      - name: work
+        label: Portfolio (add a new post here)
+        type: object
+        fields:
+          - { name: title, label: Section title, type: string }
+          - { name: subtitle, label: Section description, type: string }
+          - name: items
+            label: Posts
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: clinic, label: Client and city, type: string }
+              - { name: category, label: Category, type: string }
+              - name: format
+                label: Video shape
+                type: select
+                options: { values: ["9:16", "16:9"] }
+              - { name: duration, label: "Length (like 00:42)", type: string }
+              - { name: metric, label: Result (like 420K Views), type: string }
+              - { name: image, label: Cover image, type: image }
+              - { name: video_url, label: YouTube or Vimeo link (optional), type: string }
+              - { name: desc, label: Description, type: text }
+      - name: grading
+        label: Before and after section
+        type: object
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: before_image, label: Before image, type: image }
+          - { name: after_image, label: After image, type: image }
+          - { name: before_label, label: Before label, type: string }
+          - { name: after_label, label: After label, type: string }
+          - { name: hint, label: Hint under the slider, type: string }
+          - name: steps
+            label: Three boxes
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: text }
+          - { name: button_text, label: Button text, type: string }
+      - name: services
+        label: Services
+        type: object
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: subtitle, label: Description, type: string }
+          - { name: button_text, label: Button text, type: string }
+          - name: items
+            label: Service cards
+            type: object
+            list: true
+            fields:
+              - { name: tag, label: Small tag, type: string }
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Description, type: text }
+              - { name: points, label: Bullet points, type: string, list: true }
+              - { name: highlight, label: Highlight this card, type: boolean }
+      - name: process
+        label: Workflow steps
+        type: object
+        fields:
+          - { name: title, label: Title, type: string }
+          - name: items
+            label: Steps
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: text }
+      - name: testimonials
+        label: Client reviews
+        type: object
+        fields:
+          - { name: title, label: Title, type: string }
+          - name: items
+            label: Reviews
+            type: object
+            list: true
+            fields:
+              - { name: quote, label: Review text, type: text }
+              - { name: name, label: Name, type: string }
+              - { name: role, label: Job and city, type: string }
+      - name: contact
+        label: Contact section
+        type: object
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Text, type: text }
+          - { name: button_text, label: Email button text, type: string }
+          - { name: copy_text, label: Copy button text, type: string }
+      - { name: footer, label: Footer text, type: string }
