@@ -88,6 +88,7 @@ const embed=u=>{u=(u||'').trim();if(!u)return'';
  let m=u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]+)/);if(m)return'https://www.youtube.com/embed/'+m[1];
  m=u.match(/vimeo\.com\/(\d+)/);if(m)return'https://player.vimeo.com/video/'+m[1];return u};
 let C,fmt='all',cat='all';
+addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.type==='preview'){C=e.data.data;const y=scrollY;build();scrollTo({top:y,behavior:'instant'})}});
 fetch('content.json?'+Date.now()).then(r=>r.json()).then(d=>{C=d;build()}).catch(()=>{$('#top').innerHTML='<p style="padding:120px 24px">content.json could not be loaded. Open the site from its GitHub Pages address, not as a local file.</p>'});
 
 function build(){
@@ -114,8 +115,9 @@ function build(){
  <section id="contact"><div class="wrap"><div class="cta"><h2>${esc(K.title)}</h2><p>${esc(K.text)}</p><div class="btns" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn main" href="mailto:${esc(C.site.email)}">${esc(K.button_text)}</a><button class="btn" id="cp">${esc(K.copy_text)}</button></div></div></div></section>`;
  $('#cp').onclick=e=>{navigator.clipboard?.writeText(C.site.email);e.target.textContent='✓ '+C.site.email};
  const rg=$('#rg');rg.oninput=()=>{$('#bf').style.clipPath=`inset(0 ${100-rg.value}% 0 0)`;$('#ln').style.left=rg.value+'%'};
- bars();draw();
+ bars();draw();applyShow();
 }
+function applyShow(){const s=C.show||{};[['nav','#nav,#hBtn'],['hero','.hero'],['work','#work'],['grading','#grading'],['services','#services'],['process','#process'],['testimonials','#clients'],['contact','#contact'],['footer','footer']].forEach(([k,q])=>document.querySelectorAll(q).forEach(e=>e.style.display=s[k]===false?'none':''))}
 function bars(){
  $('#fmtBar').innerHTML=['all','9:16','16:9'].map(f=>`<button class="chip ${fmt===f?'on':''}" data-f="${f}">${f==='all'?'All formats':f}</button>`).join('');
  const cats=['all',...new Set(C.work.items.map(i=>i.category))];
