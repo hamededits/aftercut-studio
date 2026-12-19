@@ -232,5 +232,9 @@
     "button_text": "Email the Studio",
     "copy_text": "Copy Email"
   },
-  "footer": "© 2026 AuraCut Post-Production Studio"
+  "footer": "© 2026 AuraCut Post-Production Studio",
+  "show": {
+    "nav": true,
+    "work": true
+  }
 }
