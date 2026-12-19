@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پنل ویرایش سایت</title>
+<style>
+*{box-sizing:border-box}body{margin:0;height:100vh;display:flex;overflow:hidden;font:15px/1.7 system-ui,Tahoma,sans-serif;background:#dfe2ec;color:#1b1f2a}
+#pn{width:410px;flex:none;display:flex;flex-direction:column;background:#f3f4f8;border-inline-end:1px solid #c9cedc}
+#sc{flex:1;overflow:auto;padding:14px}h1{font-size:19px;margin:0 0 10px}
+#pv{flex:1;padding:12px;min-width:0}#fr{position:relative;height:100%;border-radius:22px;overflow:hidden;background:#fff;border:1px solid #9aa}
+#ifr{position:absolute;top:0;left:0;border:0;transform-origin:0 0}
+details{background:#fff;border:1px solid #dde0ea;border-radius:14px;margin:9px 0}details details{background:#f8f9fc;border-radius:10px}
+summary{cursor:pointer;padding:10px 14px;font-weight:700;display:flex;align-items:center;gap:8px;list-style:none}summary::-webkit-details-marker{display:none}
+summary:after{content:"▾";margin-inline-start:auto;color:#889}.b{padding:2px 14px 12px}
+.off{opacity:.55}.eye{border:0;background:none;padding:2px 4px;color:#445;order:5}.eye+*{}
+.f{display:block;margin:9px 0}.f span{display:block;font-size:13px;color:#566;margin-bottom:3px}
+input[type=text],textarea,select{width:100%;padding:8px 10px;border:1px solid #c9cedc;border-radius:9px;font:inherit;background:#fff}
+textarea{min-height:70px}input[type=color]{width:70px;height:36px;border:1px solid #c9cedc;border-radius:8px;padding:2px;background:#fff}
+button{font:inherit;cursor:pointer;border:1px solid #c9cedc;background:#fff;border-radius:9px;padding:6px 12px}
+.p{background:linear-gradient(90deg,#2de2c0,#8b5cf6);border:0;color:#06090f;font-weight:700;padding:9px 20px}.del{color:#b3261e}.row{margin:8px 0}
+.grip{cursor:grab;color:#778;display:inline-flex;touch-action:none;padding:2px}.drag{opacity:.6;outline:2px dashed #8b5cf6}.dragging{user-select:none;cursor:grabbing}.dragging #ifr{pointer-events:none}
+.srow{display:flex;gap:6px;align-items:center;margin:6px 0;background:#fff;border-radius:9px}.srow input{flex:1}
+.img{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.img img{width:80px;height:54px;object-fit:cover;border-radius:8px;background:#ddd}.img input[type=text]{flex:1;min-width:120px;direction:ltr}
+#bar{padding:10px 14px;border-top:1px solid #c9cedc;background:#fff;display:flex;gap:10px;align-items:center;flex-wrap:wrap}#msg{font-size:13px}#msg.e{color:#b3261e}
+@media(max-width:900px){body{flex-direction:column;height:auto;overflow:auto}#pn{width:auto;order:2}#sc{overflow:visible}#pv{order:1;height:55vh;flex:none}}
+</style></head>
+<body>
+<aside id="pn"><div id="sc"><h1>پنل ویرایش سایت <small style="font-weight:400;color:#889;font-size:12px">نسخه ۴</small></h1>
+<details id="conn" open><summary>اتصال به گیت‌هاب</summary><div class="b">
+<label class="f"><span>نام کاربری گیت‌هاب</span><input type="text" id="o" value="hamededits" dir="ltr"></label>
+<label class="f"><span>نام ریپو</span><input type="text" id="r" value="aftercut-studio" dir="ltr"></label>
+<label class="f"><span>کلید دسترسی (توکن)</span><input type="text" id="t" dir="ltr" autocomplete="off" placeholder="github_pat_..."></label>
+<button class="p" id="go">اتصال و بارگذاری سایت</button></div></details>
+<div id="form"></div></div>
+<div id="bar"><button class="p" id="save">ذخیره روی سایت</button><span id="msg"></span></div></aside>
+<main id="pv"><div id="fr"><iframe id="ifr" src="index.html" title="پیش‌نمایش سایت"></iframe></div></main>
+<script>
+const $=s=>document.querySelector(s),el=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e};
+const L={theme:'رنگ‌های سایت',background:'پس‌زمینه‌ی صفحه',card:'پس‌زمینه‌ی کارت‌ها',text:'رنگ متن',muted:'رنگ متن کم‌رنگ',color_start:'رنگ گرادیانت (شروع)',color_end:'رنگ گرادیانت (پایان)',site:'تنظیمات کلی',title:'عنوان',brand:'نام برند',brand_sub:'متن کوچک زیر برند',email:'ایمیل',nav:'منوی بالا',label:'متن',link:'لینک (مثل #work)',header_button:'متن دکمه‌ی بالای سایت',hero:'بخش اصلی بالای سایت',image:'عکس',badge:'نشان کوچک',title_line1:'خط اول عنوان',title_line2:'خط دوم عنوان (رنگی)',subtitle:'توضیح',button1_text:'متن دکمه ۱',button1_link:'لینک دکمه ۱',button2_text:'متن دکمه ۲',button2_link:'لینک دکمه ۲',work:'نمونه‌کارها',items:'لیست',clinic:'مشتری و شهر',category:'دسته‌بندی',format:'شکل ویدیو',duration:'مدت (مثل 00:42)',metric:'نتیجه (مثل 420K Views)',video_url:'لینک یوتیوب یا ویمیو (اختیاری)',desc:'توضیح',grading:'بخش قبل و بعد',before_image:'عکس قبل',after_image:'عکس بعد',before_label:'برچسب قبل',after_label:'برچسب بعد',hint:'متن زیر اسلایدر',steps:'کادرها',button_text:'متن دکمه',services:'خدمات',tag:'برچسب',points:'موارد',highlight:'کارت ویژه باشد',process:'مراحل کار',testimonials:'نظر مشتری‌ها',quote:'متن نظر',name:'نام',role:'شغل و شهر',contact:'بخش تماس',copy_text:'متن دکمه‌ی کپی',footer:'متن پایین سایت'};
+const COL=['background','card','text','muted','color_start','color_end'],SH=['nav','hero','work','grading','services','process','testimonials','contact','footer'];
+const GRIP='<svg width="14" height="18" viewBox="0 0 14 18" fill="currentColor"><circle cx="4" cy="3" r="1.7"/><circle cx="10" cy="3" r="1.7"/><circle cx="4" cy="9" r="1.7"/><circle cx="10" cy="9" r="1.7"/><circle cx="4" cy="15" r="1.7"/><circle cx="10" cy="15" r="1.7"/></svg>';
+const EYE=on=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>${on?'':'<path d="M3 3l18 18"/>'}</svg>`;
+let data,sha,openSet=new Set(),blobs={},tm;
+const sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},gv=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
+const enc=s=>btoa(unescape(encodeURIComponent(s))),dec=s=>decodeURIComponent(escape(atob(s.replace(/\s/g,''))));
+const msg=(t,bad)=>{const m=$('#msg');m.textContent=t;m.className=bad?'e':''};
+const gh=(p,o={})=>fetch(`https://api.github.com/repos/${$('#o').value.trim()}/${$('#r').value.trim()}/contents/${p}`,{...o,headers:{Authorization:'Bearer '+$('#t').value.trim(),Accept:'application/vnd.github+json'}});
+const errTxt=async r=>r.status===401?'کلید اشتباه است یا منقضی شده':r.status===404?'ریپو یا فایل پیدا نشد (اسم‌ها و دسترسی کلید را چک کن)':r.status===409?'فایل در این مدت عوض شده؛ دوباره «اتصال» را بزن':'خطا '+r.status+' '+((await r.json().catch(()=>({}))).message||'');
+$('#o').value=gv('o')||$('#o').value;$('#r').value=gv('r')||$('#r').value;$('#t').value=gv('t');
+const clean=o=>Array.isArray(o)?(o.every(x=>typeof x==='string')?o.map(x=>x.trim()).filter(Boolean):o.map(clean)):o&&typeof o==='object'?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,clean(v)])):o;
+const rep=o=>typeof o==='string'?(blobs[o]||o):Array.isArray(o)?o.map(rep):o&&typeof o==='object'?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,rep(v)])):o;
+function emit(){clearTimeout(tm);tm=setTimeout(()=>{if(!data)return;try{$('#ifr').contentWindow.postMessage({type:'preview',data:rep(clean(data))},location.origin)}catch(e){}},120)}
+function fit(){const b=$('#fr'),f=$('#ifr'),s=Math.min(1,b.clientWidth/1280);f.style.width=b.clientWidth/s+'px';f.style.height=b.clientHeight/s+'px';f.style.transform=`scale(${s})`}
+$('#ifr').onload=()=>{fit();emit()};addEventListener('resize',fit);fit();
+$('#form').addEventListener('input',emit);$('#form').addEventListener('change',emit);
+async function load(){msg('در حال اتصال…');try{const r=await gh('content.json');if(!r.ok)return msg(await errTxt(r),1);const j=await r.json();sha=j.sha;data=JSON.parse(dec(j.content));sv('o',$('#o').value);sv('r',$('#r').value);sv('t',$('#t').value);$('#conn').open=false;draw();msg('بارگذاری شد ✓')}catch(e){msg('اتصال برقرار نشد: '+e.message,1)}}
+async function save(){if(!data)return msg('اول به گیت‌هاب وصل شو',1);msg('در حال ذخیره…');try{const r=await gh('content.json',{method:'PUT',body:JSON.stringify({message:'Update site content (admin panel)',content:enc(JSON.stringify(clean(data),null,2)),sha})});if(!r.ok)return msg(await errTxt(r),1);sha=(await r.json()).content.sha;msg('ذخیره شد ✓ یک تا دو دقیقه صبر کن تا سایت به‌روز شود.')}catch(e){msg('ذخیره نشد: '+e.message,1)}}
+const shrink=f=>createImageBitmap(f).then(b=>{const s=Math.min(1,1920/b.width),c=el('canvas');c.width=b.width*s;c.height=b.height*s;c.getContext('2d').drawImage(b,0,0,c.width,c.height);return new Promise(ok=>c.toBlob(x=>{const fr=new FileReader();fr.onload=()=>ok(fr.result.split(',')[1]);fr.readAsDataURL(x)},'image/jpeg',.86))});
+async function up(f,p,k,img,inp){if(!sha)return msg('اول به گیت‌هاب وصل شو',1);msg('در حال آپلود عکس…');try{const name='images/'+Date.now()+'-'+f.name.replace(/\.\w+$/,'').replace(/[^a-z0-9]+/gi,'-')+'.jpg';const r=await gh(name,{method:'PUT',body:JSON.stringify({message:'Add image (admin panel)',content:await shrink(f)})});if(!r.ok)return msg(await errTxt(r),1);p[k]=name;inp.value=name;blobs[name]=URL.createObjectURL(f);img.src=blobs[name];emit();msg('عکس آپلود شد ✓ حالا «ذخیره روی سایت» را بزن')}catch(e){msg('آپلود نشد: '+e.message,1)}}
+const vis=k=>!(data.show&&data.show[k]===false);
+function draw(){const f=$('#form');f.innerHTML='';Object.keys(data).filter(k=>k!=='show'&&k!=='header_button').forEach(k=>{let n=node(data,k,k);if(!(n instanceof HTMLDetailsElement)){const w=n;n=group(L[k]||k,k,b=>b.append(w))}
+ if(SH.includes(k)){const s=n.querySelector('summary'),e=el('button','eye');e.innerHTML=EYE(vis(k));e.title='نمایش / پنهان کردن این بخش در سایت';e.onclick=ev=>{ev.preventDefault();ev.stopPropagation();(data.show=data.show||{})[k]=!vis(k);draw()};s.prepend(e);if(!vis(k))n.classList.add('off')}
+ f.append(n)});emit()}
+function group(title,path,fill,o={}){const d=el('details'),s=el('summary'),t=el('span');t.textContent=title;if(o.grip)s.append(grip());s.append(t);d.append(s);const b=el('div','b');d.append(b);d.open=openSet.has(path);d.ontoggle=e=>{if(e.target!==d)return;d.open?openSet.add(path):openSet.delete(path)};fill(b);return d}
+function grip(){const g=el('span','grip');g.innerHTML=GRIP;g.title='بکش و جابه‌جا کن';g.onclick=e=>e.preventDefault();return g}
+function liveSync(c,arr){const rows=[...c.children].filter(x=>x.dataset.i!=null);const cp=rows.map(x=>arr[+x.dataset.i]);arr.splice(0,arr.length,...cp);rows.forEach((x,j)=>x.dataset.i=j);emit()}
+function applyOrder(c,arr){liveSync(c,arr);draw()}
+function sortable(c,arr,end){[...c.children].forEach(row=>{if(row.dataset.i==null)return;const g=row.querySelector('.grip');
+ g.onpointerdown=e=>{e.preventDefault();row.classList.add('drag');document.body.classList.add('dragging');
+  const mv=ev=>{let ref=end;for(const s of [...c.children].filter(x=>x.dataset.i!=null&&x!==row)){const r=s.getBoundingClientRect();if(ev.clientY<r.top+r.height/2){ref=s;break}}if(row.nextSibling!==ref){c.insertBefore(row,ref);liveSync(c,arr)}};
+  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);row.classList.remove('drag');document.body.classList.remove('dragging');applyOrder(c,arr)};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)}})}
+const addBtn=(fn,t='+ افزودن مورد جدید')=>{const a=el('button','p');a.textContent=t;a.onclick=fn;return a};
+const blank=o=>Array.isArray(o)?o.map(blank).slice(0,1):o&&typeof o==='object'?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,blank(v)])):typeof o==='boolean'?false:'';
+const nm=o=>{for(const k of ['title','label','name','quote','tag']){if(typeof o[k]==='string'&&o[k])return o[k].slice(0,40)}return 'مورد'};
+function listFill(b,v,path){v.forEach((it,i)=>{const d=group(nm(it),path+'.'+i,c=>{Object.keys(it).forEach(kk=>c.append(node(it,kk,path+'.'+i+'.'+kk)));const r=el('div','row'),x=el('button','del');x.textContent='حذف این مورد';x.onclick=()=>{if(confirm('این مورد حذف شود؟')){v.splice(i,1);draw()}};r.append(x);c.append(r)},{grip:1});d.dataset.i=i;b.append(d)});
+ const a=addBtn(()=>{v.push(blank(v[v.length-1]||{}));openSet.add(path+'.'+(v.length-1));draw()});b.append(a);sortable(b,v,a)}
+function strList(b,v){v.forEach((s,i)=>{const r=el('div','srow'),x=el('input'),d=el('button','del');r.dataset.i=i;x.type='text';x.value=s;x.oninput=()=>v[i]=x.value;d.textContent='×';d.onclick=()=>{v.splice(i,1);draw()};r.append(grip(),x,d);b.append(r)});const a=addBtn(()=>{v.push('');draw()},'+ افزودن');b.append(a);sortable(b,v,a)}
+function node(p,k,path){const v=p[k],t=L[k]||k;
+ if(Array.isArray(v))return group(t,path,b=>{v.some(x=>x&&typeof x==='object')?listFill(b,v,path):strList(b,v);if(path==='nav')b.append(node(data,'header_button','header_button'))});
+ if(v&&typeof v==='object')return group(t,path,b=>Object.keys(v).forEach(kk=>b.append(node(v,kk,path+'.'+kk))));
+ const w=el('label','f'),s=el('span');s.textContent=t;w.append(s);let i;
+ if(typeof v==='boolean'){i=el('input');i.type='checkbox';i.checked=v;i.onchange=()=>p[k]=i.checked}
+ else if(k==='format'){i=el('select');['9:16','16:9'].forEach(x=>i.add(new Option(x,x)));i.value=['9:16','16:9'].includes(v)?v:(p[k]='9:16');i.onchange=()=>p[k]=i.value}
+ else if(p===data.theme&&COL.includes(k)){i=el('input');i.type='color';i.value=/^#[0-9a-f]{6}$/i.test(v)?v:'#000000';i.oninput=()=>p[k]=i.value}
+ else if(/image$/.test(k)){const d=el('div','img'),im=el('img'),tx=el('input'),fl=el('input');im.src=blobs[v]||v;im.onerror=()=>im.style.visibility='hidden';im.onload=()=>im.style.visibility='';tx.type='text';tx.value=v;tx.oninput=()=>{p[k]=tx.value;im.src=blobs[tx.value]||tx.value};fl.type='file';fl.accept='image/*';fl.onchange=()=>fl.files[0]&&up(fl.files[0],p,k,im,tx);d.append(im,tx,fl);w.append(d);return w}
+ else{const long=/(text|desc|quote|subtitle|hint)$/.test(k)||String(v).length>80;i=el(long?'textarea':'input');if(!long)i.type='text';i.value=v;i.oninput=()=>p[k]=i.value}
+ w.append(i);return w}
+$('#go').onclick=load;$('#save').onclick=save;
+</script></body></html>
