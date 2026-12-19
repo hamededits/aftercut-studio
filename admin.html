@@ -63,10 +63,11 @@ function draw(){const f=$('#form');f.innerHTML='';Object.keys(data).filter(k=>k!
  f.append(n)});emit()}
 function group(title,path,fill,o={}){const d=el('details'),s=el('summary'),t=el('span');t.textContent=title;if(o.grip)s.append(grip());s.append(t);d.append(s);const b=el('div','b');d.append(b);d.open=openSet.has(path);d.ontoggle=e=>{if(e.target!==d)return;d.open?openSet.add(path):openSet.delete(path)};fill(b);return d}
 function grip(){const g=el('span','grip');g.innerHTML=GRIP;g.title='بکش و جابه‌جا کن';g.onclick=e=>e.preventDefault();return g}
-function applyOrder(c,arr){const cp=[...c.children].filter(x=>x.dataset.i!=null).map(x=>arr[+x.dataset.i]);arr.splice(0,arr.length,...cp);draw()}
+function liveSync(c,arr){const rows=[...c.children].filter(x=>x.dataset.i!=null);const cp=rows.map(x=>arr[+x.dataset.i]);arr.splice(0,arr.length,...cp);rows.forEach((x,j)=>x.dataset.i=j);emit()}
+function applyOrder(c,arr){liveSync(c,arr);draw()}
 function sortable(c,arr,end){[...c.children].forEach(row=>{if(row.dataset.i==null)return;const g=row.querySelector('.grip');
  g.onpointerdown=e=>{e.preventDefault();g.setPointerCapture(e.pointerId);row.classList.add('drag');
-  g.onpointermove=ev=>{let ref=end;for(const s of [...c.children].filter(x=>x.dataset.i!=null&&x!==row)){const r=s.getBoundingClientRect();if(ev.clientY<r.top+r.height/2){ref=s;break}}if(row.nextSibling!==ref)c.insertBefore(row,ref)};
+  g.onpointermove=ev=>{let ref=end;for(const s of [...c.children].filter(x=>x.dataset.i!=null&&x!==row)){const r=s.getBoundingClientRect();if(ev.clientY<r.top+r.height/2){ref=s;break}}if(row.nextSibling!==ref){c.insertBefore(row,ref);liveSync(c,arr)}};
   g.onpointerup=g.onpointercancel=()=>{g.onpointermove=g.onpointerup=g.onpointercancel=null;row.classList.remove('drag');applyOrder(c,arr)}}})}
 const addBtn=(fn,t='+ افزودن مورد جدید')=>{const a=el('button','p');a.textContent=t;a.onclick=fn;return a};
 const blank=o=>Array.isArray(o)?o.map(blank).slice(0,1):o&&typeof o==='object'?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,blank(v)])):typeof o==='boolean'?false:'';
