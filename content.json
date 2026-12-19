@@ -63,15 +63,15 @@
         "desc": "Turned a long-form video into a crisp, high-retention Short by pulling out the single strongest takeaway—giving you ready-to-post reach and engagement without extra filming."
       },
       {
-        "title": "سلام",
-        "clinic": "Clinique Solère · Paris",
-        "category": "Instagram Reels",
+        "title": "How",
+        "clinic": "Instagram Reels",
+        "category": "",
         "format": "9:16",
         "duration": "00:42",
-        "metric": "420K Views",
-        "image": "images/1797629899955-clay-banks-u27Rrbs9Dwc-unsplash.jpg",
+        "metric": "",
+        "image": "images/1797667069305-videoplayback-00-00-01-07-Still001.jpg",
         "video_url": "https://youtu.be/0tdv1Ec7iNU?si=uUip5b6ib9Wphh9J",
-        "desc": "Close-up dermatology reel engineered for natural skin-texture retention. Soft editorial rhythm paired with gentle lower-thirds increased saves by 3.2x."
+        "desc": "https://youtu.be/i-qpqYiUNwE?si=4vRL_i1K6XUNg9fb"
       },
       {
         "title": "Treatment Suite Brand Film",
@@ -81,41 +81,8 @@
         "duration": "01:45",
         "metric": "+64% Time on Site",
         "image": "images/work-3.jpg",
-        "video_url": "",
+        "video_url": "https://youtu.be/cB7d6YyoJ2k?si=iEwv_08twRsiH60v",
         "desc": "Architectural walkthrough highlighting serene materials, morning light, and elevated patient hospitality for the clinic’s homepage hero."
-      },
-      {
-        "title": "Morning Serum Protocol",
-        "clinic": "Atelier Skin · Zurich",
-        "category": "Before & After",
-        "format": "9:16",
-        "duration": "00:34",
-        "metric": "190K Views",
-        "image": "images/work-4.jpg",
-        "video_url": "",
-        "desc": "Minimalist product storytelling reel pairing crisp tactile sound design with sunlit travertine visuals for a medical-grade skincare launch."
-      },
-      {
-        "title": "Biostimulator Prep Ritual",
-        "clinic": "Belgravia Aesthetics · UK",
-        "category": "Procedures",
-        "format": "9:16",
-        "duration": "00:51",
-        "metric": "41 Bookings",
-        "image": "images/work-5.jpg",
-        "video_url": "",
-        "desc": "Calm behind-the-scenes treatment preparation edit designed to reduce first-time patient anxiety and reinforce clinical hygiene standards."
-      },
-      {
-        "title": "Flagship Lounge Showreel",
-        "clinic": "AuraCut · Global Showcase",
-        "category": "Clinic Tours",
-        "format": "16:9",
-        "duration": "01:15",
-        "metric": "24+ Clinics",
-        "image": "images/work-6.jpg",
-        "video_url": "",
-        "desc": "Signature horizontal showcase blending architectural tours, physician authority stories, and serene natural skin color grading."
       }
     ]
   },
