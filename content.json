@@ -52,17 +52,6 @@
     "subtitle": "Tap any card to see the details.",
     "items": [
       {
-        "title": "سلام",
-        "clinic": "Clinique Solère · Paris",
-        "category": "Instagram Reels",
-        "format": "9:16",
-        "duration": "00:42",
-        "metric": "420K Views",
-        "image": "images/1797629899955-clay-banks-u27Rrbs9Dwc-unsplash.jpg",
-        "video_url": "https://youtu.be/0tdv1Ec7iNU?si=uUip5b6ib9Wphh9J",
-        "desc": "Close-up dermatology reel engineered for natural skin-texture retention. Soft editorial rhythm paired with gentle lower-thirds increased saves by 3.2x."
-      },
-      {
         "title": "3 Key Dental Implant Questions",
         "clinic": "Doctor Educational",
         "category": "Repurposed a long-form video",
@@ -72,6 +61,17 @@
         "image": "images/1797664959395-Gemini-Generated-Image-3-.jpg",
         "video_url": "https://youtu.be/F4eOCbsc9IU?si=Tzzx3ZAw54OM2qpe",
         "desc": "Turned a long-form video into a crisp, high-retention Short by pulling out the single strongest takeaway—giving you ready-to-post reach and engagement without extra filming."
+      },
+      {
+        "title": "سلام",
+        "clinic": "Clinique Solère · Paris",
+        "category": "Instagram Reels",
+        "format": "9:16",
+        "duration": "00:42",
+        "metric": "420K Views",
+        "image": "images/1797629899955-clay-banks-u27Rrbs9Dwc-unsplash.jpg",
+        "video_url": "https://youtu.be/0tdv1Ec7iNU?si=uUip5b6ib9Wphh9J",
+        "desc": "Close-up dermatology reel engineered for natural skin-texture retention. Soft editorial rhythm paired with gentle lower-thirds increased saves by 3.2x."
       },
       {
         "title": "Treatment Suite Brand Film",
