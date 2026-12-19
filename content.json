@@ -15,12 +15,12 @@
   },
   "nav": [
     {
-      "label": "Grading Bay",
-      "link": "#grading"
-    },
-    {
       "label": "Work",
       "link": "#work"
+    },
+    {
+      "label": "Grading Bay",
+      "link": "#grading"
     },
     {
       "label": "Services",
